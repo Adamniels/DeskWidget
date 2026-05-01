@@ -42,8 +42,11 @@ void LedService::update(const AppState &state) {
       setLeds(true, false);
       break;
     case PomodoroPhase::ShortBreak:
+      setLeds(false, true);
+      break;
     case PomodoroPhase::LongBreak:
-      setLeds(false, false);
+      // During breaks show green LED on, red LED off
+      setLeds(false, true);
       break;
     case PomodoroPhase::Completed:
       // TODO: Blink both LEDs during completion.
